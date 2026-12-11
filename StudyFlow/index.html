@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Planner and Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">SF</span>
+          <div>
+            <p class="eyebrow">Study planner</p>
+            <h1>StudyFlow</h1>
+          </div>
+        </div>
+        <button id="themeToggle" class="ghost-button" type="button" aria-label="Toggle theme">Switch theme</button>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Focus with intention</p>
+          <h2>Plan your study sessions, build habits, and keep your streak alive.</h2>
+          <p class="hero-text">A simple personal dashboard for daily tasks, weekly progress, and the routines that help you stay consistent.</p>
+          <div class="hero-actions">
+            <a href="#planner" class="primary-button">Open dashboard</a>
+            <button id="seedDemo" class="ghost-button" type="button">Load demo data</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <p class="card-label">Today at a glance</p>
+          <div class="hero-stats">
+            <div>
+              <span id="tasksDone">0</span>
+              <p>Tasks done</p>
+            </div>
+            <div>
+              <span id="habitStreak">0</span>
+              <p>Best streak</p>
+            </div>
+            <div>
+              <span id="focusMinutes">0</span>
+              <p>Minutes planned</p>
+            </div>
+          </div>
+          <div class="hero-progress">
+            <div class="progress-copy">
+              <p>Daily completion</p>
+              <strong id="completionRate">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main id="planner" class="dashboard">
+      <section class="panel overview-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h3 id="todayLabel">Today</h3>
+          </div>
+          <p id="motivationText" class="muted-text">Small progress still counts.</p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="metric-card coral">
+            <p>Tasks remaining</p>
+            <strong id="tasksRemaining">0</strong>
+          </article>
+          <article class="metric-card teal">
+            <p>Habits completed</p>
+            <strong id="habitsComplete">0/0</strong>
+          </article>
+          <article class="metric-card gold">
+            <p>Focus target</p>
+            <strong id="focusTarget">0 mins</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Add something new</p>
+            <h3>Plan your next move</h3>
+          </div>
+        </div>
+
+        <div class="forms-grid">
+          <form id="taskForm" class="entry-form">
+            <h4>Add study task</h4>
+            <label>
+              Task name
+              <input type="text" id="taskTitle" name="taskTitle" placeholder="Review operating systems notes" required>
+            </label>
+            <label>
+              Subject
+              <input type="text" id="taskSubject" name="taskSubject" placeholder="Computer Science" required>
+            </label>
+            <div class="inline-fields">
+              <label>
+                Duration
+                <input type="number" id="taskDuration" name="taskDuration" min="15" step="5" placeholder="60" required>
+              </label>
+              <label>
+                Priority
+                <select id="taskPriority" name="taskPriority">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-button" type="submit">Add task</button>
+          </form>
+
+          <form id="habitForm" class="entry-form">
+            <h4>Add habit</h4>
+            <label>
+              Habit name
+              <input type="text" id="habitTitle" name="habitTitle" placeholder="Read for 20 minutes" required>
+            </label>
+            <label>
+              Target days per week
+              <input type="number" id="habitTarget" name="habitTarget" min="1" max="7" placeholder="5" required>
+            </label>
+            <label>
+              Accent color
+              <select id="habitColor" name="habitColor">
+                <option value="coral">Coral</option>
+                <option value="teal">Teal</option>
+                <option value="gold">Gold</option>
+                <option value="plum">Plum</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Add habit</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Today's tasks</p>
+            <h3>Study queue</h3>
+          </div>
+          <p class="muted-text">Check them off as you finish.</p>
+        </div>
+        <div id="taskList" class="list-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Habit tracker</p>
+            <h3>Consistency board</h3>
+          </div>
+          <p class="muted-text">Build streaks one day at a time.</p>
+        </div>
+        <div id="habitList" class="habit-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="taskTemplate">
+    <article class="task-card">
+      <div class="task-main">
+        <div>
+          <p class="task-subject"></p>
+          <h4 class="task-title"></h4>
+        </div>
+        <span class="task-priority"></span>
+      </div>
+      <div class="task-meta">
+        <span class="task-duration"></span>
+        <label class="checkbox-row">
+          <input type="checkbox" class="task-checkbox">
+          <span>Done</span>
+        </label>
+      </div>
+      <button type="button" class="delete-button">Remove</button>
+    </article>
+  </template>
+
+  <template id="habitTemplate">
+    <article class="habit-card">
+      <div class="habit-top">
+        <div>
+          <p class="habit-target"></p>
+          <h4 class="habit-title"></h4>
+        </div>
+        <button type="button" class="delete-button">Remove</button>
+      </div>
+      <div class="habit-bottom">
+        <div class="streak-block">
+          <span class="habit-streak"></span>
+          <p>day streak</p>
+        </div>
+        <button type="button" class="habit-toggle">Mark today</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

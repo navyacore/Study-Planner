@@ -1,0 +1,511 @@
+:root {
+  --bg: #f7f1e8;
+  --panel: rgba(255, 248, 239, 0.84);
+  --panel-strong: #fff8ef;
+  --text: #1b1b2f;
+  --muted: #5b6174;
+  --line: rgba(27, 27, 47, 0.08);
+  --shadow: 0 20px 60px rgba(57, 43, 92, 0.12);
+  --coral: #ff7a59;
+  --teal: #2bb8a5;
+  --gold: #f2b84b;
+  --plum: #6e5ef6;
+}
+
+body.dark {
+  --bg: #13111d;
+  --panel: rgba(28, 26, 42, 0.86);
+  --panel-strong: #1d1a2d;
+  --text: #f4f0ea;
+  --muted: #b3aec4;
+  --line: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(242, 184, 75, 0.35), transparent 24%),
+    radial-gradient(circle at top right, rgba(43, 184, 165, 0.2), transparent 25%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent 35%),
+    var(--bg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.hero,
+.panel {
+  backdrop-filter: blur(16px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  border-radius: 32px;
+  padding: 28px;
+}
+
+.topbar,
+.hero-grid,
+.section-heading,
+.task-main,
+.task-meta,
+.habit-top,
+.habit-bottom,
+.overview-grid,
+.forms-grid,
+.inline-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.topbar {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--coral), var(--gold));
+  color: #fff;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+h2 {
+  max-width: 12ch;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 400;
+}
+
+h3 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.hero-grid {
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: end;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 18px;
+}
+
+.hero-text,
+.muted-text {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-button,
+.ghost-button,
+.delete-button,
+.habit-toggle {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.primary-button,
+.ghost-button,
+.habit-toggle {
+  padding: 12px 18px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--coral), #ff9864);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.ghost-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.hero-card,
+.metric-card,
+.task-card,
+.habit-card,
+.entry-form {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.hero-card {
+  padding: 24px;
+  display: grid;
+  gap: 22px;
+}
+
+.card-label {
+  color: var(--muted);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hero-stats span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.progress-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(110, 94, 246, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--plum));
+  transition: width 0.25s ease;
+}
+
+.dashboard {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.panel {
+  border-radius: 28px;
+  padding: 26px;
+}
+
+.section-heading {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.overview-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.metric-card {
+  padding: 20px;
+}
+
+.metric-card p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.metric-card.coral {
+  background: linear-gradient(135deg, #ff7a59, #ff9662);
+}
+
+.metric-card.teal {
+  background: linear-gradient(135deg, #2bb8a5, #3fd7b5);
+}
+
+.metric-card.gold {
+  background: linear-gradient(135deg, #f2b84b, #f5cf67);
+}
+
+.forms-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.entry-form {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.94rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--plum);
+}
+
+.inline-fields {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.list-grid,
+.habit-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.task-card,
+.habit-card {
+  padding: 18px;
+}
+
+.task-main {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.task-title,
+.habit-title {
+  font-size: 1.2rem;
+}
+
+.task-subject,
+.habit-target {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.task-priority {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(110, 94, 246, 0.1);
+  color: var(--plum);
+  font-size: 0.85rem;
+}
+
+.task-meta,
+.habit-bottom,
+.habit-top {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.task-duration {
+  color: var(--muted);
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+}
+
+.delete-button {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 122, 89, 0.12);
+  color: var(--coral);
+}
+
+.habit-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.habit-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20px -20px auto;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.habit-card.coral {
+  background: linear-gradient(135deg, rgba(255, 122, 89, 0.18), rgba(255, 152, 100, 0.08));
+}
+
+.habit-card.teal {
+  background: linear-gradient(135deg, rgba(43, 184, 165, 0.18), rgba(63, 215, 181, 0.08));
+}
+
+.habit-card.gold {
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.2), rgba(245, 207, 103, 0.08));
+}
+
+.habit-card.plum {
+  background: linear-gradient(135deg, rgba(110, 94, 246, 0.18), rgba(138, 119, 255, 0.08));
+}
+
+.streak-block span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.habit-toggle {
+  background: rgba(27, 27, 47, 0.08);
+  color: var(--text);
+}
+
+.task-card.completed {
+  opacity: 0.72;
+}
+
+.task-card.completed .task-title {
+  text-decoration: line-through;
+}
+
+.empty-state {
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.delete-button:hover,
+.habit-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.habit-toggle:disabled {
+  cursor: default;
+  opacity: 0.65;
+  transform: none;
+}
+
+@media (max-width: 920px) {
+  .hero-grid,
+  .forms-grid,
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 20px, 100%);
+  }
+
+  .hero,
+  .panel {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .inline-fields,
+  .task-meta,
+  .habit-bottom,
+  .habit-top {
+    grid-template-columns: 1fr;
+  }
+}
